@@ -3,44 +3,11 @@ import {
   Code2, Cpu, Database, FileText, GitBranch, LayoutTemplate, Mail, MapPin, Target,
   Terminal, Trophy,
 } from 'lucide-react'
-import birdArt from './assets/cryptic-bird.webp'
-import leetflixArt from './assets/leetflix.webp'
 import portrait from './assets/sameer-kumar.webp'
-import trafficArt from './assets/traffic-vision.webp'
+import { engineeringProjects, featuredProjects, github, researchProjects, type Project } from './portfolio'
 
-const github = 'https://github.com/sameer-codes-ai'
 const resume = 'https://drive.google.com/file/d/1zp6i1NnWe3EVhCXef1O905ne79KTeXUu/view?usp=drive_link'
 const email = 'mailto:sameer9085kumar@gmail.com'
-
-const projects = [
-  {
-    title: 'LeetFlix V3',
-    category: 'Full-stack development',
-    description: 'A streaming-inspired competitive programming platform with a quiz engine for testing your knowledge of popular TV shows.',
-    tags: ['Next.js', 'NestJS', 'TypeScript', 'Firebase'],
-    image: leetflixArt,
-    link: 'https://leetflixv3.vercel.app/',
-    action: 'Visit live site',
-  },
-  {
-    title: 'AI Traffic Vision',
-    category: 'Computer vision',
-    description: 'Object detection models for Indian road traffic that placed fifth nationally at the Urban Vision AI Hackathon.',
-    tags: ['YOLO', 'Deep learning', 'Python'],
-    image: trafficArt,
-    link: github,
-    action: 'View GitHub profile',
-  },
-  {
-    title: 'Cryptic Bird',
-    category: 'Game development',
-    description: 'A Java arcade game built at DevJams ’24 with token rewards powered by Solidity smart contracts on BSC.',
-    tags: ['JavaFX', 'Blockchain', 'Solidity'],
-    image: birdArt,
-    link: `${github}/DecentralisedDreamers`,
-    action: 'View source code',
-  },
-]
 
 const highlights = [
   { title: 'DevJams ’24 (GDG)', description: 'Built Cryptic Bird, a blockchain-integrated arcade game.' },
@@ -61,7 +28,7 @@ const skills = [
 const milestones = [
   { value: '500+', label: 'DSA problems solved', icon: BookOpen },
   { value: 'Top 22%', label: 'LeetCode Weekly 503', icon: Target },
-  { value: '5th of 11', label: 'Urban Vision AI Hackathon', icon: Trophy },
+  { value: '5th of 100+ Teams', label: 'Urban Vision AI Hackathon', icon: Trophy },
   { value: 'Gold medal', label: 'National Science Olympiad', icon: Award },
 ]
 
@@ -71,6 +38,32 @@ const goals = [
   'Win a national hackathon',
   'Build open-source projects',
 ]
+
+function ProjectCard({ project }: { project: Project }) {
+  return (
+    <article className="project-card">
+      {project.image && (
+        <div className="project-art">
+          <img src={project.image} alt="" width={1000} height={667} loading="lazy" decoding="async" />
+        </div>
+      )}
+      <div className="project-content">
+        <p className="project-category">{project.category}</p>
+        <h3>{project.title}</h3>
+        <p className="project-description">{project.description}</p>
+        {project.finding && <p className="research-finding">{project.finding}</p>}
+        <ul className="tag-list" aria-label="Technologies">
+          {project.tags.map(tag => <li key={tag}>{tag}</li>)}
+        </ul>
+        {project.link && (
+          <a className="text-link project-link" href={project.link.href} target="_blank" rel="noreferrer" aria-label={`${project.link.label} for ${project.title}`}>
+            {project.link.label} <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+        )}
+      </div>
+    </article>
+  )
+}
 
 function App() {
   return (
@@ -84,6 +77,7 @@ function App() {
           </a>
           <nav className="site-nav" aria-label="Main navigation">
             <a href="#work">Work</a>
+            <a href="#research">Research</a>
             <a href="#about">About</a>
             <a href="#expertise">Skills</a>
             <a href="#metrics">Milestones</a>
@@ -100,7 +94,7 @@ function App() {
             <p className="eyebrow"><span className="eyebrow-line" /> Computer Science · VIT Vellore</p>
             <h1 id="hero-heading">Sameer <span>Kumar<span className="title-period">.</span></span></h1>
             <p className="hero-description">
-              I build full-stack applications, train computer vision models, and compete in programming contests.
+              I build full-stack applications and study how machine learning models perform across different datasets and workloads.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#work">
@@ -135,24 +129,19 @@ function App() {
             </a>
           </div>
           <div className="project-grid">
-            {projects.map(project => (
-              <article key={project.title} className="project-card">
-                <div className="project-art">
-                  <img src={project.image} alt="" width={1000} height={667} loading="lazy" decoding="async" />
-                </div>
-                <div className="project-content">
-                  <p className="project-category">{project.category}</p>
-                  <h3>{project.title}</h3>
-                  <p className="project-description">{project.description}</p>
-                  <ul className="tag-list" aria-label="Technologies">
-                    {project.tags.map(tag => <li key={tag}>{tag}</li>)}
-                  </ul>
-                  <a className="text-link project-link" href={project.link} target="_blank" rel="noreferrer" aria-label={`${project.action} for ${project.title}`}>
-                    {project.action} <ArrowUpRight size={17} aria-hidden="true" />
-                  </a>
-                </div>
-              </article>
-            ))}
+            {featuredProjects.map(project => <ProjectCard key={project.title} project={project} />)}
+          </div>
+          <div className="project-grid project-grid-paired engineering-grid">
+            {engineeringProjects.map(project => <ProjectCard key={project.title} project={project} />)}
+          </div>
+        </section>
+
+        <section id="research" className="research-section container" aria-labelledby="research-heading">
+          <div className="section-top">
+            <h2 id="research-heading">Research<span className="title-period">.</span></h2>
+          </div>
+          <div className="project-grid project-grid-paired">
+            {researchProjects.map(project => <ProjectCard key={project.title} project={project} />)}
           </div>
         </section>
 

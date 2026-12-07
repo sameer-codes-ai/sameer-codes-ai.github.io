@@ -272,7 +272,7 @@ section[id], footer[id] { scroll-margin-top: 1.5rem; }
   border-radius: 50%;
 }
 
-.work-section, .skills-section, .milestones-section {
+.work-section, .research-section, .skills-section, .milestones-section {
   padding-block: clamp(3.3rem, 6.5vw, 5.75rem);
   border-top: 1px solid var(--line);
 }
@@ -317,6 +317,10 @@ h2 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.85rem, 2vw, 1.5rem);
 }
+
+.project-grid-paired { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.engineering-grid { margin-top: clamp(0.85rem, 2vw, 1.5rem); }
 
 .project-card {
   display: flex;
@@ -380,6 +384,17 @@ h3 {
   color: var(--muted);
   font-size: 0.9rem;
   line-height: 1.6;
+}
+
+.research-finding {
+  margin-bottom: 1.1rem;
+  padding: 0.65rem 0.8rem;
+  border-left: 2px solid var(--blue);
+  border-radius: 0 0.35rem 0.35rem 0;
+  background: var(--blue-light);
+  color: var(--ink);
+  font-size: 0.85rem;
+  line-height: 1.55;
 }
 
 .tag-list {
@@ -632,6 +647,8 @@ h3 {
 
 @media (max-width: 33rem) {
   .header-contact { padding-inline: 0.6rem; font-size: 0.8rem; }
+  .site-nav { gap: 0.35rem; }
+  .site-nav a { font-size: 0.8rem; }
 
   .project-grid { grid-template-columns: minmax(0, 1fr); }
   .section-top .text-link { margin-block: -0.4rem; }
